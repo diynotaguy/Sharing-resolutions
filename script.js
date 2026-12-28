@@ -4,20 +4,46 @@ const tree = document.querySelector(".tree");
 function tree_shape(layers) {
     const width = tree.offsetWidth
     const height = tree.offsetHeight
-    const layer_height = height/layers;
-    const layer_offset = width/(layers-1);
+    const layer_height = 100/layers;
+    const layer_offset = 50/layers * 1.5;
     const leaf_overhang = 10
 
-    let path1 = "polygon(0% 100%, ";
-    let path2 = ""
-
-    for (let index = 0; index < layers - 1; index++) {
-        path1 += 10 + layer_offset*i + "% " + 100 - (i * layer_height) + "%, ";
-        path2 += 10 +  layer_offset*(length - 1 - i) + "% " + 100 - ((length - 1 - i) * layer_height) + "%, ";
+    let path_values = {
+        x: [],
+        y: []
     }
-    path1 += 10 + layer_offset*layers + "% " + 100 - (layers * layer_height) + "% , ";
-    path1 += 10 +  layer_offset*layers + "% " + 100 - (layers * layer_height) + "%, ";
-    path1 += path2 + ")";
 
-    tree.computedStyleMap.clipPath = path1;
+    let prev_x = 0;
+    for (let i = 1; i < layers; i++) {
+        // inner_x = layer_offset*i;
+        inner_x = prev_x + layer_offset;
+        y = 100 - (i * layer_height);
+        
+        path_values.x.push(inner_x);
+        path_values.y.push(y);
+
+        path_values.x.push(inner_x - layer_offset/2);
+        path_values.y.push(y);
+
+        prev_x = inner_x - layer_offset/2
+    }
+
+    let path = "polygon(0% 100%, ";
+    let mirrored = ""
+    for (let i = 0; i < path_values.x.length; i++) {
+        path += path_values.x[i] + "% " + path_values.y[i] + "%, ";
+        mirrored += (100 - path_values.x[path_values.x.length - i - 1]) + "% " + (100 - path_values.y[i]) + "%, ";
+    }
+
+    path += "50% 0%, " + mirrored + "100% 100%)";
+    console.log(path);
+    tree.style.clipPath = path;
 }
+
+function draw_leaves() {
+    width = tree.offsetWidth;
+    height = tree.offsetHeight;
+
+}
+
+tree_shape(4);
