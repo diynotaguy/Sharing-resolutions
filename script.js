@@ -36,7 +36,6 @@ function tree_shape(layers) {
     }
 
     path += "50% 0%, " + mirrored + "100% 100%)";
-    console.log(path);
     tree.style.clipPath = path;
 }
 
@@ -104,22 +103,28 @@ let giftCount = 0;
 let removed = [];
 let current_bb = 0;
 
-function draw_bauble(bb_data) {
+function draw_bauble(data) {
+    console.log(data);
+    console.log("giftCount: " + giftCount)
     const bb = document.createElement("button");
     bb.className = "bauble";
-    console.log("bb_data: " + bb_data)
-    bb.style.backgroundColor = bb_data.node.style.backgroundColor;
-    bb.top = "48.25vh";
-    bb.left = bb_data.left;
+
+    console.log("data bg colour: " + (baubles[data.num]).style.backgroundColor)
+    // bb.style.backgroundColor = (baubles[data.num]).style.backgroundColor;
+    bb.style.backgroundColor = "blue";
+    bb.style.top = "48.25vh";
+    bb.style.left = data.left;
  
     bb.addEventListener("click", function () {
         // readGift.src = bb.picture;
-        readMessage.textContent = bb_data.message;
-        readName.textContent = "from " + bb_data.name;
+        readMessage.textContent = data.message;
+        readName.textContent = "from " + data.name;
         readBox.showModal();
 
         closeButton.addEventListener("click", readBox.close())
     });
+
+    document.querySelector("body").appendChild(bb);
  
     giftCount += 1;
     if (giftCount === 1) {
@@ -135,7 +140,7 @@ function draw_bauble(bb_data) {
 
 
 notebook.on("child_added", function (snapshot) {
-    showGift(snapshot.val());
+    draw_bauble(snapshot.val());
     });
 
 
@@ -163,22 +168,22 @@ formCancel.addEventListener("click", function () {
 form.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    let left_value = 0;
-    if (giftCount % 2 === 1) {
-        left_value = "calc (" + (Window.innerWidth - tree.offsetWidth)/10 + "% - 1.75vh)";
+    let left_value = "";
+    const perc_gap = ((window.innerWidth - tree.offsetWidth)/10)/window.innerWidth * 100
+    if (giftCount % 2 === 0) {
+        left_value = "calc(" + Math.round(perc_gap * (giftCount/2 + 1)) + "% - 1.75vh)";
     }
     else {
-        left_value = "calc (" + (Window.innerWidth - tree.offsetWidth)/10 + "% - 5.25vh)";
+        left_value = "calc(" + (100 - Math.round(perc_gap * ((giftCount + 1)/2))) + "% - 1.75vh)";
     }
+    console.log(100 - Math.round(perc_gap * ((giftCount + 1)/2)))
  
     notebook.push({
         name: nameInput.value.trim(),
         message: messageInput.value.trim(),
-        node: baubles[current_bb],
+        num: current_bb,
         left: left_value,
     });
-
-    draw_bauble()
  
     messageInput.value = "";
     writeBox.close();
