@@ -45,3 +45,70 @@ h1 {
     font-size: 40px;
     -webkit-text-stroke-width: 5px;
 }
+
+.bauble {
+    position: absolute;
+    z-index: 1;
+    height: 3.5vh;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    border: none;
+    box-shadow: inset 0px 0px 1.8vh rgba(255, 255, 255, 0.721);
+}
+.bauble ::after {
+    content: "";
+    position: absolute;
+    width: 2vh;
+    height: 1vh;
+    background-color: gold;
+}
+#B1 {
+    background-color: pink;
+    top: 15%;
+    left: 48%;
+}
+#B2 {
+    background-color: rgb(62, 211, 199);
+    top: 53%;
+    left: 30%;
+}
+#B3 {
+    background-color: rgb(200, 91, 210);
+    top: 60%;
+    left: 65%;
+}
+#B4 {
+    background-color: rgb(210, 91, 93);
+    top: 90%;
+    left: 8%;
+}
+#B5 {
+    background-color: rgb(146, 239, 32);
+    top: 35%;
+    left: 58%;
+}
+#B6 {
+    background-color: rgb(234, 217, 25);
+    top: 30%;
+    left: 35%;
+}
+#B7 {
+    background-color: rgb(252, 151, 26);
+    top: 70%;
+    left: 27%;
+}
+#B8 {
+    background-color: rgb(37, 154, 107);
+    top: 75%;
+    left: 55%;
+}
+#B9 {
+    background-color: rgb(221, 21, 239);
+    top: 87%;
+    left: 37%;
+}
+#B10 {
+    background-color: rgb(200, 91, 210);
+    top: 90%;
+    right: 12%
+}
