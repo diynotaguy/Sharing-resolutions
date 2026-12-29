@@ -1,4 +1,5 @@
 const tree = document.querySelector(".tree");
+const leaves = document.querySelector("#leaves");
 
 
 function tree_shape(layers) {
@@ -43,7 +44,23 @@ function tree_shape(layers) {
 function draw_leaves() {
     width = tree.offsetWidth;
     height = tree.offsetHeight;
+    const font_size = 40;
+    const stroke_width = 5;
+    const slash_num = Math.ceil((width/(font_size/4))/2)
 
+    let content = ""
+    for (let index = 0; index < slash_num; index++) {content += "/";}
+    content += "|";
+    for (let index = 0; index < slash_num; index++) {content += "\\";}
+    content += "<br>";
+
+    for (let index = 0; index < Math.ceil(height/font_size); index++) {
+        content += content;
+    }
+
+    console.log(content);
+    leaves.innerHTML = content;
 }
 
 tree_shape(4);
+draw_leaves();

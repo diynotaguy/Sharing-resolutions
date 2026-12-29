@@ -12,9 +12,8 @@ body {
 
 .tree {
     position: absolute;
-    height: 50%;
-    width: 30vh;
-    /* aspect-ratio: 1/1.5; */
+    height: 50vh;
+    width: 35vh;
 
     background-color: green;
     color: darkgreen;
@@ -22,15 +21,19 @@ body {
     display: flex;
     justify-content: center;
 }
-.tree ::after {
+.trunk {
     content: "";
     position: absolute;
-    height: 20%;
-    width: 30%;
-    background-color: black;
-    top: 100%;
+    height: 7vh;
+    width: 10vh;
+    background-color: rgb(183, 37, 37);
+    top: 75vh;
+    z-index: -1;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
 
-    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 h1 {
@@ -38,7 +41,7 @@ h1 {
     top: 0px;
 }
 
-b{
-    font-size: 35px;
+#leaves {
+    font-size: 40px;
     -webkit-text-stroke-width: 5px;
 }
