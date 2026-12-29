@@ -96,6 +96,7 @@ const readName = document.getElementById("readName");
 const closeButton = document.getElementById("closeButton");
 
 const baubles = document.querySelectorAll(".bauble");
+const bb_colours = ["#ffc0cb", "#3ed3c7", "#c85bd2", "#d25b5d", "#92ef20", "#ead919", "#fc971a", "#259a6b", "#dd15ef", "#c85bd2"]
 
 // let tapX = 0;
 // let tapY = 0;
@@ -111,7 +112,7 @@ function draw_bauble(data) {
 
     console.log("data bg colour: " + (baubles[data.num]).style.backgroundColor)
     // bb.style.backgroundColor = (baubles[data.num]).style.backgroundColor;
-    bb.style.backgroundColor = "blue";
+    bb.style.backgroundColor = bb_colours[data.num];
     bb.style.top = "48.25vh";
     bb.style.left = data.left;
  

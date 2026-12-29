@@ -60,52 +60,52 @@ h1 {
     box-shadow: inset 0px 0px 1.8vh rgba(255, 255, 255, 0.721);
 }
 #B1 {
-    background-color: pink;
+    background-color: #ffc0cb;
     top: 15%;
     left: 48%;
 }
 #B2 {
-    background-color: rgb(62, 211, 199);
+    background-color: #3ed3c7;
     top: 53%;
     left: 30%;
 }
 #B3 {
-    background-color: rgb(200, 91, 210);
+    background-color: #c85bd2;
     top: 60%;
     left: 65%;
 }
 #B4 {
-    background-color: rgb(210, 91, 93);
+    background-color: #d25b5d;
     top: 90%;
     left: 8%;
 }
 #B5 {
-    background-color: rgb(146, 239, 32);
+    background-color: #92ef20;
     top: 35%;
     left: 58%;
 }
 #B6 {
-    background-color: rgb(234, 217, 25);
+    background-color: #ead919;
     top: 30%;
     left: 35%;
 }
 #B7 {
-    background-color: rgb(252, 151, 26);
+    background-color: #fc971a;
     top: 70%;
     left: 27%;
 }
 #B8 {
-    background-color: rgb(37, 154, 107);
+    background-color: #259a6b;
     top: 75%;
     left: 55%;
 }
 #B9 {
-    background-color: rgb(221, 21, 239);
+    background-color: #dd15ef;
     top: 87%;
     left: 37%;
 }
 #B10 {
-    background-color: rgb(200, 91, 210);
+    background-color: #c85bd2;
     top: 90%;
     right: 12%
 }
