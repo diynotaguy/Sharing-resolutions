@@ -98,8 +98,6 @@ const closeButton = document.getElementById("closeButton");
 const baubles = document.querySelectorAll(".bauble");
 const bb_colours = ["#ffc0cb", "#3ed3c7", "#c85bd2", "#d25b5d", "#92ef20", "#ead919", "#fc971a", "#259a6b", "#dd15ef", "#c85bd2"]
 
-// let tapX = 0;
-// let tapY = 0;
 let giftCount = 0;
 let removed = [];
 let current_bb = 0;
@@ -111,18 +109,14 @@ function draw_bauble(data) {
     bb.className = "bauble";
 
     console.log("data bg colour: " + (baubles[data.num]).style.backgroundColor)
-    // bb.style.backgroundColor = (baubles[data.num]).style.backgroundColor;
     bb.style.backgroundColor = bb_colours[data.num];
     bb.style.top = "48.25vh";
     bb.style.left = data.left;
  
     bb.addEventListener("click", function () {
-        // readGift.src = bb.picture;
         readMessage.textContent = data.message;
         readName.textContent = "from " + data.name;
         readBox.showModal();
-
-        closeButton.addEventListener("click", readBox.close())
     });
 
     document.querySelector("body").appendChild(bb);
@@ -188,4 +182,8 @@ form.addEventListener("submit", function (event) {
  
     messageInput.value = "";
     writeBox.close();
+});
+
+closeButton.addEventListener("click", function () {
+    readBox.close();
 });
