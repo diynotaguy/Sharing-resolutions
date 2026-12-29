@@ -5,3 +5,5 @@ Click on the baubles to either side of the tree to read the messages that other 
 
 ### NOTE: 
 **Because this is a publicly available website where anyone can see your message, a nickname/pseudonym is perfectly acceptable, but make sure that what you say is appropriate and something that you'd be happy to say in person.**
+
+<img width="1119" height="635" alt="image" src="https://github.com/user-attachments/assets/792bf41f-6c46-4372-83b6-ced9e99a5664" />
