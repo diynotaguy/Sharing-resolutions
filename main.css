@@ -59,13 +59,6 @@ h1 {
     border: none;
     box-shadow: inset 0px 0px 1.8vh rgba(255, 255, 255, 0.721);
 }
-.bauble ::after {
-    content: "";
-    position: absolute;
-    width: 2vh;
-    height: 1vh;
-    background-color: gold;
-}
 #B1 {
     background-color: pink;
     top: 15%;

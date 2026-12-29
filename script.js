@@ -1,7 +1,6 @@
 const tree = document.querySelector(".tree");
 const leaves = document.querySelector("#leaves");
 
-
 function tree_shape(layers) {
     const width = tree.offsetWidth
     const height = tree.offsetHeight
@@ -58,9 +57,129 @@ function draw_leaves() {
         content += content;
     }
 
-    console.log(content);
     leaves.innerHTML = content;
 }
 
 tree_shape(4);
 draw_leaves();
+
+// -----------------------------------------------------------------------------------------------
+//                                       FUNCTIONAL STUFF
+// -----------------------------------------------------------------------------------------------
+const firebaseConfig = {
+  apiKey: "AIzaSyBvJ4r7NJDKpc7f03HZ4ZYpkodwbSDlqYY",
+  authDomain: "tree-49f01.firebaseapp.com",
+  databaseURL: "https://tree-49f01-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "tree-49f01",
+  storageBucket: "tree-49f01.firebasestorage.app",
+  messagingSenderId: "289379889788",
+  appId: "1:289379889788:web:2f4239c6c30367190b0ff9"
+}; 
+
+firebase.initializeApp(firebaseConfig);
+const notebook = firebase.database().ref("gifts");
+
+const count = document.getElementById("count");
+// const hint = document.getElementById("hint");
+// const hangButton = document.getElementById("hangButton");
+// const cancelButton = document.getElementById("cancelButton");
+ 
+const writeBox = document.getElementById("writeBox");
+const form = document.getElementById("form");
+const nameInput = document.getElementById("nameInput");
+const messageInput = document.getElementById("messageInput");
+const formCancel = document.getElementById("formCancel");
+ 
+const readBox = document.getElementById("readBox");
+const readGift = document.getElementById("readGift");
+const readMessage = document.getElementById("readMessage");
+const readName = document.getElementById("readName");
+const closeButton = document.getElementById("closeButton");
+
+const baubles = document.querySelectorAll(".bauble");
+
+// let tapX = 0;
+// let tapY = 0;
+let giftCount = 0;
+let removed = [];
+let current_bb = 0;
+
+function draw_bauble(bb_data) {
+    const bb = document.createElement("button");
+    bb.className = "bauble";
+    console.log("bb_data: " + bb_data)
+    bb.style.backgroundColor = bb_data.node.style.backgroundColor;
+    bb.top = "48.25vh";
+    bb.left = bb_data.left;
+ 
+    bb.addEventListener("click", function () {
+        // readGift.src = bb.picture;
+        readMessage.textContent = bb_data.message;
+        readName.textContent = "from " + bb_data.name;
+        readBox.showModal();
+
+        closeButton.addEventListener("click", readBox.close())
+    });
+ 
+    giftCount += 1;
+    if (giftCount === 1) {
+        count.textContent = giftCount + " resolution";
+    }
+    else if (giftCount == baubles.length) {
+        count.textContent = giftCount + "/" + baubles.length + " resolutions!! :D";
+    }
+    else {
+        count.textContent = giftCount + " resolutions";
+    }
+}
+
+
+notebook.on("child_added", function (snapshot) {
+    showGift(snapshot.val());
+    });
+
+
+for (let i = 0; i < baubles.length; i ++) {
+    baubles[i].addEventListener("click", function () {
+        // removing = true;
+        if (!removed.includes(i)) {
+            current_bb = i;
+            // tree.classList.add("removing");
+            baubles[i].hidden = true;
+            cancelButton.hidden = false;
+            writeBox.showModal();
+        }
+    });
+}
+ 
+formCancel.addEventListener("click", function () {
+    // removing = false;
+    // tree.classList.remove("removing");
+    baubles[current_bb].hidden = false;
+    cancelButton.hidden = true;
+    writeBox.close();
+})
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    let left_value = 0;
+    if (giftCount % 2 === 1) {
+        left_value = "calc (" + (Window.innerWidth - tree.offsetWidth)/10 + "% - 1.75vh)";
+    }
+    else {
+        left_value = "calc (" + (Window.innerWidth - tree.offsetWidth)/10 + "% - 5.25vh)";
+    }
+ 
+    notebook.push({
+        name: nameInput.value.trim(),
+        message: messageInput.value.trim(),
+        node: baubles[current_bb],
+        left: left_value,
+    });
+
+    draw_bauble()
+ 
+    messageInput.value = "";
+    writeBox.close();
+});
